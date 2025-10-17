@@ -1,5 +1,5 @@
 <?php
-$title = "CREATE BOOK";
+$title = "DASHBOARD";
 require_once "views/template/header.php";
 ?>
 
@@ -8,12 +8,23 @@ require_once "views/template/header.php";
         <a href="/dashboard">Back To Dashboard</a>
         <p>Create Book</p>
     </div>
-    <form>
+    
+    <?php if (isset($_SESSION['ERROR'])): ?>
+        <div class="alert alert-danger"><?= $_SESSION['ERROR'] ?></div>
+        <?php unset($_SESSION['ERROR']); ?>
+    <?php endif; ?>
+    
+    <?php if (isset($_SESSION['SUCCESS'])): ?>
+        <div class="alert alert-success"><?= $_SESSION['SUCCESS'] ?></div>
+        <?php unset($_SESSION['SUCCESS']); ?>
+    <?php endif; ?>
+
+    <form method="POST" action="/create-book">
         <div class="row">
             <div class="col-12 col-lg-6">
                 <div class="form-group mb-3">
-                    <label for="category_id">Choose Category</label>
-                    <select class="form-control" name="category_id">
+                    <label for="categoty_id">Choose Category</label>
+                    <select class="form-control" name="categoty_id">
                         <option value="">-- Choose Category --</option>
                         <?php foreach ($data as $book) : ?>
                             <option value="<?= $book['id'] ?>">
@@ -66,6 +77,6 @@ require_once "views/template/header.php";
             </div>
         </div>
     </form>
-</div>
+</div>  
 
 <?php require_once "views/template/footer.php" ?>
